@@ -99,7 +99,7 @@ impl LgtvAuth {
         // Send hello data
         let hello_data = payload::hello_data();
         ws_stream
-            .send(Message::Text(hello_data.to_string()))
+            .send(Message::text(hello_data.to_string()))
             .await?;
 
         // Process responses

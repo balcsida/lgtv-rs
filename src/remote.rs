@@ -149,7 +149,7 @@ impl LgtvRemote {
 
     async fn send_message(&self, message: String) -> Result<()> {
         if let Some(tx) = &self.ws_tx {
-            tx.send(Message::Text(message)).await.map_err(|e| {
+            tx.send(Message::text(message)).await.map_err(|e| {
                 LgtvError::ConnectionError(format!("Failed to send message: {}", e))
             })?;
             Ok(())

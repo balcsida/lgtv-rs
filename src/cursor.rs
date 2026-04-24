@@ -57,7 +57,7 @@ impl LgtvCursor {
 
     async fn send_button(&mut self, button_data: &str) -> Result<()> {
         if let Some(ws) = &mut self.websocket {
-            ws.send(Message::Text(button_data.to_string())).await?;
+            ws.send(Message::text(button_data.to_string())).await?;
             Ok(())
         } else {
             Err(LgtvError::ConnectionError(
